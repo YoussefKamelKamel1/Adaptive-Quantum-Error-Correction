@@ -1,0 +1,38 @@
+# Default Configuration for Adaptive Quantum Error Correction
+
+noise:
+  type: "depolarizing"  # Options: depolarizing, amplitude_damping, thermal
+  base_error_rate: 0.01
+  time_variation: false
+  variation_pattern: "periodic"  # Options: periodic, random, step
+  variation_amplitude: 0.5
+
+error_correction:
+  available_codes:
+    - surface
+    - stabilizer
+    - rotated_surface
+  max_distance: 7
+  default_distance: 5
+
+adaptive_control:
+  strategy: "predictive"  # Options: reactive, predictive, hybrid
+  reeval_interval: 100
+  lookahead_window: 50
+
+simulation:
+  num_steps: 1000
+  num_trials: 1
+  seed: 42
+  verbose: true
+
+output:
+  base_directory: "outputs"
+  save_metrics: true
+  export_csv: true
+  generate_plots: true
+
+performance:
+  track_codes: true
+  compute_thresholds: true
+  compare_with_static: true
